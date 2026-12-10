@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#14213D">
+  <meta name="description" content="VSE Video Editor by VSE DEVELOPER - Mobile-first CapCut-style video editor PWA.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>VSE Video Editor</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- HOME SCREEN -->
+    <section id="home-screen" class="screen screen--active" aria-label="Home Screen">
+      <header class="home-header">
+        <div class="brand-lockup">
+          <img src="./icons/icon-192.png" alt="VSE Video Editor logo" class="brand-logo">
+          <div>
+            <h1 class="brand-title">VSE Video Editor</h1>
+            <p class="brand-subtitle">by VSE DEVELOPER</p>
+          </div>
+        </div>
+        <div class="header-badges">
+          <span id="offline-badge" class="status-pill" aria-live="polite">Offline Ready</span>
+          <button id="install-pwa-btn" class="btn btn--ghost hidden" type="button" aria-label="Install app">
+            <svg viewBox="0 0 24 24" class="icon" aria-hidden="true">
+              <path d="M12 3v10.55l3.29-3.29 1.41 1.41L12 16.38l-4.7-4.71 1.41-1.41L12 13.55V3h0zm-7 15h14v2H5v-2z" fill="currentColor"/>
+            </svg>
+            <span>Install</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="home-main">
+        <div class="hero-card">
+          <div class="hero-card__glow" aria-hidden="true"></div>
+          <div class="hero-card__badge">STUDIO STAGE 1</div>
+          <h2 class="hero-card__heading">Craft sharp edits right on your device.</h2>
+          <p class="hero-card__copy">
+            Import multiple MP4, MOV, or WebM clips, scrub frame-by-frame on a zoomable timeline, and preview seamless sequential playback.
+          </p>
+
+          <button id="new-project-btn" class="btn btn--primary btn--hero" type="button">
+            <span class="btn__icon-circle" aria-hidden="true">
+              <svg viewBox="0 0 24 24" class="icon">
+                <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" fill="currentColor"/>
+              </svg>
+            </span>
+            <span>New Project</span>
+          </button>
+
+          <button id="resume-project-btn" class="btn btn--secondary btn--full hidden" type="button">
+            <svg viewBox="0 0 24 24" class="icon" aria-hidden="true">
+              <path d="M8 5v14l11-7z" fill="currentColor"/>
+            </svg>
+            <span id="resume-project-label">Continue Current Project</span>
+          </button>
+        </div>
+
+        <section class="capabilities-grid" aria-label="Included foundation tools">
+          <article class="capability-tile">
+            <div class="capability-tile__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" class="icon">
+                <path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-8 12.5v-9l6 4.5-6 4.5z" fill="currentColor"/>
+              </svg>
+            </div>
+            <h3>Multi-Clip Import</h3>
+            <p>Pick MP4, MOV, and WebM videos directly from your device.</p>
+          </article>
+          <article class="capability-tile">
+            <div class="capability-tile__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" class="icon">
+                <path d="M3 17v2h6v-2H3zM3 5v2h10V5H3zm10 16v-2h8v-2h-8v-2h-2v6h2zM7 9v2H3v2h4v2h2V9H7zm14 4v-2H11v2h10zm-6-4h2V7h4V5h-4V3h-2v6z" fill="currentColor"/>
+              </svg>
+            </div>
+            <h3>Pinch-Zoom Timeline</h3>
+            <p>Scroll under the center playhead and pinch to inspect clips.</p>
+          </article>
+        </section>
+      </main>
+
+      <footer class="home-footer">
+        <span>VSE Video Editor • VSE DEVELOPER</span>
+      </footer>
+    </section>
+
+    <!-- EDITOR SCREEN -->
+    <section id="editor-screen" class="screen" aria-label="Video Editor" aria-hidden="true">
+      <header class="editor-topbar">
+        <button id="back-home-btn" class="icon-btn" type="button" aria-label="Back to Home">
+          <svg viewBox="0 0 24 24" class="icon" aria-hidden="true">
+            <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z" fill="currentColor"/>
+          </svg>
+        </button>
+
+        <div class="editor-topbar__title">
+          <span class="editor-project-name">Untitled Project</span>
+          <span id="clip-count-badge" class="clip-count-badge">0 clips</span>
+        </div>
+
+        <button id="import-videos-btn" class="btn btn--primary btn--compact" type="button">
+          <svg viewBox="0 0 24 24" class="icon" aria-hidden="true">
+            <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" fill="currentColor"/>
+          </svg>
+          <span>Import</span>
+        </button>
+      </header>
+
+      <!-- Hidden multi-video file picker -->
+      <input
+        id="video-file-input"
+        type="file"
+        multiple
+        accept="video/mp4,video/quicktime,video/webm,.mp4,.mov,.webm,video/*"
+        class="sr-only"
+      >
+
+      <!-- TOP PREVIEW STAGE -->
+      <div class="preview-stage">
+        <div class="preview-frame">
+          <video
+            id="preview-video"
+            class="preview-video hidden"
+            playsinline
+            webkit-playsinline
+            preload="auto"
+          ></video>
+          <video id="preload-video" class="sr-only" preload="auto" muted playsinline></video>
+
+          <!-- Empty state CTA when no clips imported -->
+          <div id="preview-empty" class="preview-empty">
+            <div class="preview-empty__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" class="icon icon--xl">
+                <path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z" fill="currentColor"/>
+              </svg>
+            </div>
+            <h3>Import videos to begin</h3>
+            <p>Select one or more MP4, MOV, or WebM clips from your device.</p>
+            <button id="empty-import-btn" class="btn btn--primary btn--large" type="button">
+              <svg viewBox="0 0 24 24" class="icon" aria-hidden="true">
+                <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" fill="currentColor"/>
+              </svg>
+              <span>Import Videos</span>
+            </button>
+          </div>
+
+          <!-- Loading overlay while reading metadata & generating thumbnails -->
+          <div id="import-loader" class="import-loader hidden" role="status" aria-live="polite">
+            <div class="spinner" aria-hidden="true"></div>
+            <span id="import-loader-text">Importing clips...</span>
+          </div>
+        </div>
+
+        <!-- PLAYBACK CONTROLS + SEEK BAR -->
+        <div class="player-controls">
+          <button
+            id="play-pause-btn"
+            class="play-btn"
+            type="button"
+            aria-label="Play"
+            disabled
+          >
+            <svg id="play-icon" viewBox="0 0 24 24" class="icon icon--lg" aria-hidden="true">
+              <path d="M8 5v14l11-7z" fill="currentColor"/>
+            </svg>
+            <svg id="pause-icon" viewBox="0 0 24 24" class="icon icon--lg hidden" aria-hidden="true">
+              <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" fill="currentColor"/>
+            </svg>
+          </button>
+
+          <div class="seek-group">
+            <div class="time-readout" aria-live="off">
+              <span id="current-time-label" class="time-current">00:00.0</span>
+              <span class="time-sep">/</span>
+              <span id="total-time-label" class="time-total">00:00.0</span>
+            </div>
+            <input
+              id="seek-bar"
+              class="seek-bar"
+              type="range"
+              min="0"
+              max="0"
+              step="0.01"
+              value="0"
+              aria-label="Seek timeline"
+              disabled
+            >
+          </div>
+        </div>
+      </div>
+
+      <!-- BOTTOM TIMELINE WORKSPACE -->
+      <section class="timeline-workspace" aria-label="Video Timeline">
+        <div class="timeline-header">
+          <div id="selected-clip-pill" class="selected-clip-pill">
+            <span class="selected-clip-pill__dot" aria-hidden="true"></span>
+            <span id="selected-clip-text">No clip selected</span>
+          </div>
+
+          <div class="zoom-controls" aria-label="Timeline zoom">
+            <button id="zoom-out-btn" class="zoom-btn" type="button" aria-label="Zoom out timeline">−</button>
+            <span id="zoom-level-label" class="zoom-label">1.0x</span>
+            <button id="zoom-in-btn" class="zoom-btn" type="button" aria-label="Zoom in timeline">+</button>
+          </div>
+        </div>
+
+        <div id="timeline-viewport" class="timeline-viewport">
+          <!-- Fixed center playhead line -->
+          <div class="playhead-line" aria-hidden="true">
+            <div class="playhead-cap"></div>
+          </div>
+
+          <div id="timeline-scroll" class="timeline-scroll">
+            <div id="timeline-track" class="timeline-track">
+              <div id="timeline-ruler" class="timeline-ruler" aria-hidden="true"></div>
+              <div id="timeline-clips-row" class="timeline-clips-row">
+                <div id="spacer-left" class="timeline-spacer"></div>
+                <div id="clips-container" class="clips-container"></div>
+                <div id="spacer-right" class="timeline-spacer timeline-spacer--right">
+                  <button id="timeline-add-btn" class="timeline-add-btn" type="button" aria-label="Add more video clips">
+                    <svg viewBox="0 0 24 24" class="icon" aria-hidden="true">
+                      <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" fill="currentColor"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Toast feedback -->
+      <div id="toast-banner" class="toast-banner hidden" role="status" aria-live="polite"></div>
+    </section>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

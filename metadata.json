@@ -1,0 +1,6 @@
+{
+  "name": "VSE Video Editor",
+  "description": "Mobile-first CapCut-style video editor PWA by VSE DEVELOPER with multi-clip timeline, sequential playback, and offline support.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
